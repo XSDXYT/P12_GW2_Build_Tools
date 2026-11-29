@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "id": "d646560e-9c89-4f27-9e28-48192ebf301e",
+  "name": "碎层孤高尖塔挑 黄球直伤破峰",
+  "encounters": [
+    {
+      "instance": "孤高尖塔碎层",
+      "boss": "埃帕奇",
+      "mode": "challenge"
+    }
+  ],
+  "profession": "Guardian",
+  "equipment": {
+    "head": {
+      "statId": 753,
+      "runeId": 24703,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "shoulders": {
+      "statId": 753,
+      "runeId": 24703,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "chest": {
+      "statId": 753,
+      "runeId": 24703,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "hands": {
+      "statId": 753,
+      "runeId": 24703,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "legs": {
+      "statId": 753,
+      "runeId": 24703,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "feet": {
+      "statId": 753,
+      "runeId": 24703,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "back": {
+      "statId": 1128,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null,
+        null
+      ],
+      "weapon": ""
+    },
+    "accessory1": {
+      "statId": 1128,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "accessory2": {
+      "statId": 1128,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "amulet": {
+      "statId": 584,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [],
+      "weapon": ""
+    },
+    "ring1": {
+      "statId": 1128,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null,
+        null,
+        null
+      ],
+      "weapon": ""
+    },
+    "ring2": {
+      "statId": 1128,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null,
+        null,
+        null
+      ],
+      "weapon": ""
+    },
+    "weapon1": {
+      "statId": 161,
+      "runeId": null,
+      "sigils": [
+        24548,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": "Pistol"
+    },
+    "offhand1": {
+      "statId": 161,
+      "runeId": null,
+      "sigils": [
+        24554,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": "Torch"
+    },
+    "weapon2": {
+      "statId": 161,
+      "runeId": null,
+      "sigils": [
+        24548,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": "Scepter"
+    },
+    "offhand2": {
+      "statId": 161,
+      "runeId": null,
+      "sigils": [
+        24554,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": "Focus"
+    }
+  },
+  "relic": null,
+  "food": null,
+  "utility": null,
+  "skills": [
+    21664,
+    9187,
+    62565,
+    9168,
+    62561
+  ],
+  "specs": [
+    {
+      "id": 46,
+      "traits": [
+        617,
+        603,
+        622
+      ]
+    },
+    {
+      "id": 49,
+      "traits": [
+        654,
+        562,
+        558
+      ]
+    },
+    {
+      "id": 65,
+      "traits": [
+        2190,
+        2197,
+        2201
+      ]
+    }
+  ]
+}

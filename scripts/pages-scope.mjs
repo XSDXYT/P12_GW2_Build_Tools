@@ -37,26 +37,41 @@ export function pagesScope({
       return full("Checkout does not match this push");
     git(["merge-base", "--is-ancestor", before, after]);
     git(["merge-base", "--is-ancestor", validatedSha, after]);
-    const commits = git(["rev-list", `${validatedSha}..${after}`])
+    const commits = git([
+      "rev-list",
+      "--parents",
+      "--topo-order",
+      "--reverse",
+      `${validatedSha}..${after}`,
+    ])
       .toString("utf8")
-      .trim()
-      .split(/\r?\n/)
-      .filter(Boolean);
-    if (!commits.length) return full("No new commits");
+      .trim();
+    if (!commits) return full("No new commits");
+    const onBaselineHistory = new Set([validatedSha.toLowerCase()]);
     let changed = false;
-    for (const commit of commits) {
-      // Inspect every commit and every merge parent, not just the final tree:
-      // a reverted source change must still trigger full validation.
+    for (const entry of commits.split(/\r?\n/)) {
+      const [commit, ...parents] = entry.split(" ");
+      const baselineParent = parents.find((parent) =>
+        onBaselineHistory.has(parent),
+      );
+      if (baselineParent) onBaselineHistory.add(commit);
+
+      // Check every unpublished commit, including changes later reverted.
+      // Compare a merge to a parent that already includes the deployment
+      // baseline so the stale side does not count deployed changes again.
+      const revisions =
+        parents.length > 1 && baselineParent
+          ? [baselineParent, commit]
+          : ["-m", commit];
       const files = git([
         "diff-tree",
         "--root",
-        "-m",
         "--no-commit-id",
         "--name-only",
         "--no-renames",
         "-r",
         "-z",
-        commit,
+        ...revisions,
       ])
         .toString("utf8")
         .split("\0")

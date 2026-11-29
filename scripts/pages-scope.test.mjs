@@ -126,6 +126,75 @@ test("合并含源码的分支或非快进推送不能快速发布", (t) => {
   const after = f.commit();
   assert.equal(f.scope(after, { before: branch }).bdOnly, false);
 });
+test("旧分支合入已发布的源码时，纯BD变更可快速发布", (t) => {
+  const f = fixture(t);
+  f.git("checkout", "-b", "bd");
+  f.save("BD/新增 配装.json");
+  f.commit();
+  f.git("checkout", "main");
+  f.save("src/app.ts", "deployed");
+  const deployed = f.commit();
+  f.git("checkout", "bd");
+  f.git("merge", "--no-ff", "main", "-m", "sync deployed changes");
+  const after = f.git("rev-parse", "HEAD");
+  assert.equal(
+    f.scope(after, { before: deployed, validatedSha: deployed }).bdOnly,
+    true,
+  );
+});
+test("合并父提交在已发布版本之后只有BD改动时，可快速发布", (t) => {
+  const f = fixture(t);
+  f.git("checkout", "-b", "bd");
+  f.save("BD/local.json");
+  f.commit();
+  f.git("checkout", "main");
+  f.save("src/app.ts", "deployed");
+  const deployed = f.commit();
+  f.save("BD/remote.json");
+  const before = f.commit();
+  f.git("checkout", "bd");
+  f.git("merge", "--no-ff", "main", "-m", "sync deployed changes");
+  const after = f.git("rev-parse", "HEAD");
+  assert.equal(f.scope(after, { before, validatedSha: deployed }).bdOnly, true);
+});
+test("仅在合并提交中恢复旧源码也必须完整检查", (t) => {
+  const f = fixture(t);
+  f.git("checkout", "-b", "bd");
+  f.save("BD/local.json");
+  f.commit();
+  f.git("checkout", "main");
+  f.save("src/app.ts", "deployed");
+  const deployed = f.commit();
+  f.git("checkout", "bd");
+  f.git("merge", "--no-ff", "--no-commit", "main");
+  f.save("src/app.ts", "original");
+  const after = f.commit();
+  assert.equal(
+    f.scope(after, { before: deployed, validatedSha: deployed }).bdOnly,
+    false,
+  );
+});
+test("旧分支有未发布的源码变更和撤销提交，仍必须完整检查", (t) => {
+  const f = fixture(t);
+  f.git("checkout", "-b", "bd");
+  f.save("src/app.ts", "unreleased");
+  f.commit();
+  f.save("src/app.ts", "original");
+  f.commit();
+  f.save("BD/local.json");
+  f.commit();
+  f.git("checkout", "main");
+  f.save("src/app.ts", "deployed");
+  const deployed = f.commit();
+  f.git("checkout", "bd");
+  f.git("merge", "--no-ff", "main", "-m", "sync deployed changes");
+  const after = f.git("rev-parse", "HEAD");
+  assert.equal(f.git("diff", "--name-only", deployed, after), "BD/local.json");
+  assert.equal(
+    f.scope(after, { before: deployed, validatedSha: deployed }).bdOnly,
+    false,
+  );
+});
 test("功能部署未完成就追加BD提交，仍必须完整检查；已成功部署后方可快速检查", (t) => {
   const f = fixture(t);
   f.save("src/app.ts", "not deployed");

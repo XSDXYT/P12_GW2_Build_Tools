@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "id": "7d657e00-6d10-4086-8975-5d9fdf8ad7d2",
+  "name": "5线德牧 2天敏鎏金",
+  "encounters": [
+    {
+      "instance": "锁链殿堂",
+      "boss": "虚空之声",
+      "mode": "challenge"
+    }
+  ],
+  "profession": "Engineer",
+  "equipment": {
+    "head": {
+      "statId": 1556,
+      "runeId": 89999,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "shoulders": {
+      "statId": 1556,
+      "runeId": 89999,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "chest": {
+      "statId": 1556,
+      "runeId": 89999,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "hands": {
+      "statId": 1556,
+      "runeId": 89999,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "legs": {
+      "statId": 1556,
+      "runeId": 89999,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "feet": {
+      "statId": 1556,
+      "runeId": 89999,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "back": {
+      "statId": 1538,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null,
+        null
+      ],
+      "weapon": ""
+    },
+    "accessory1": {
+      "statId": 1538,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "accessory2": {
+      "statId": 1538,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "amulet": {
+      "statId": 1538,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [],
+      "weapon": ""
+    },
+    "ring1": {
+      "statId": 1538,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null,
+        null,
+        null
+      ],
+      "weapon": ""
+    },
+    "ring2": {
+      "statId": 1538,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null,
+        null,
+        null
+      ],
+      "weapon": ""
+    },
+    "weapon1": {
+      "statId": 161,
+      "runeId": null,
+      "sigils": [
+        72872,
+        24554
+      ],
+      "infusions": [
+        null,
+        null
+      ],
+      "weapon": "Rifle"
+    },
+    "offhand1": {
+      "statId": null,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [],
+      "weapon": ""
+    },
+    "weapon2": {
+      "statId": null,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    },
+    "offhand2": {
+      "statId": null,
+      "runeId": null,
+      "sigils": [
+        null,
+        null
+      ],
+      "infusions": [
+        null
+      ],
+      "weapon": ""
+    }
+  },
+  "relic": 100148,
+  "food": 91805,
+  "utility": 9443,
+  "jadeBotCore": 96613,
+  "mechanics": {
+    "morphs": [
+      76798,
+      77103,
+      77163
+    ]
+  },
+  "skills": [
+    5802,
+    5838,
+    6161,
+    5910,
+    5868
+  ],
+  "specs": [
+    {
+      "id": 21,
+      "traits": [
+        532,
+        512,
+        1679
+      ]
+    },
+    {
+      "id": 38,
+      "traits": [
+        1914,
+        1923,
+        510
+      ]
+    },
+    {
+      "id": 75,
+      "traits": [
+        2434,
+        2349,
+        2387
+      ]
+    }
+  ]
+}

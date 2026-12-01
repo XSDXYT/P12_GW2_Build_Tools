@@ -189,6 +189,63 @@ test("高清PNG包含完整双武器与MD讲解，下载文件真实可解码，
   await expect(page.locator(".build-caption")).toHaveText(caption);
   expect(await downloadBuild(page)).toEqual(b);
 });
+test("PNG讲解表格中的换行引用不会遮住其他文字", async ({ page }) => {
+  await icons(page);
+  const build = createBuild("Mesmer");
+  build.description = [
+    "| 功能 | 笔记 |",
+    "| --- | --- |",
+    "| 技能 | [FIRST](gw2:skill/10232) [SECOND](gw2:skill/21750) |",
+    "| 说明 | PREAMBLE [SECOND](gw2:skill/21750) END |",
+  ].join("\n");
+  build.descriptionStyle = {
+    name: "窄列验收",
+    css: ".md-content{color:white;font:16px/32px monospace} table{width:28ch} th,td{padding:0} .png-reference{background:#36443c;color:white}",
+  };
+  await page.goto("/#build=" + encodeShare(build));
+  await page.getByRole("button", { name: "截图分享", exact: true }).click();
+  const modal = page.getByRole("dialog", { name: "截图分享", exact: true });
+  await modal.getByLabel("长图清晰度").selectOption("1");
+  await modal.getByRole("button", { name: "生成长图", exact: true }).click();
+  const preview = modal.getByRole("img", { name: "BD长图预览" });
+  await expect(preview).toBeVisible({ timeout: 30000 });
+
+  const paintedText = await preview.evaluate(async (node) => {
+    const image = node as HTMLImageElement;
+    await image.decode();
+    const sheet = document.querySelector(".png-sheet")!;
+    const bounds = sheet.getBoundingClientRect();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext("2d")!;
+    context.drawImage(image, 0, 0);
+
+    const first = sheet.querySelector(".png-markdown .png-reference")!;
+    const note = sheet.querySelector(
+      ".png-markdown tr:last-child td:last-child",
+    )!;
+    return [first.lastChild!, note.firstChild!, note.lastChild!].map((text) => {
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const rect = range.getBoundingClientRect();
+      const pixels = context.getImageData(
+        Math.floor(rect.left - bounds.left),
+        Math.floor(rect.top - bounds.top),
+        Math.ceil(rect.width),
+        Math.ceil(rect.height),
+      ).data;
+      // White glyphs contrast with both the cell and the reference fill.
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i] > 210 && pixels[i + 1] > 210 && pixels[i + 2] > 210)
+          return true;
+      }
+      return false;
+    });
+  });
+  expect(paintedText).toEqual([true, true, true]);
+});
+
 test("390px只读分享可导出标准PNG，不附带讲解，关闭恢复焦点且不写浏览器缓存", async ({
   page,
 }) => {

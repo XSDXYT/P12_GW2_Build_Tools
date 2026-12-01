@@ -522,7 +522,9 @@
   height: auto;
 }
 .png-reference {
-  display: inline;
+  /* Keep the reference background from spanning multiple lines in html2canvas. */
+  display: inline-block;
+  max-width: 100%;
   color: #dfc79b;
 }
 .png-reference img[data-export-image="icon"],
